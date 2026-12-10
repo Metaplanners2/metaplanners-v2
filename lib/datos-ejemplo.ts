@@ -16,7 +16,7 @@ export const PROVEEDORES_EJEMPLO: Proveedor[] = [
     categoria: 'Hoteles', destino: 'San Miguel de Allende, Guanajuato', zona: 'Centro',
     cadena: 'Independiente', descripcion: 'Eventos a pasos del corazón de San Miguel.',
     habitaciones: 214, sencillas: 37, dobles: 177, suites: 10, salones: 7,
-    m2: 500, altura: 3, montajeEscuela: 400,
+    m2: 500, m2SalonGrande: 594, altura: 3, montajeEscuela: 400,
     servicios: ['Jardines para eventos', 'Alberca', 'Gym', 'Spa', 'Centro de negocios'],
     correo: 'info@realdeminas.com', telefono: '415 152 2626',
     sitioWeb: 'https://www.realdeminas.com', esParaGrupos: true, recomendado: true,

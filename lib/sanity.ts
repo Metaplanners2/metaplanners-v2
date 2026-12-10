@@ -21,6 +21,7 @@ export type Proveedor = {
   suites?: number
   salones?: number
   m2?: number
+  m2SalonGrande?: number
   altura?: number
   montajeEscuela?: number
   capacidadMaxima?: number

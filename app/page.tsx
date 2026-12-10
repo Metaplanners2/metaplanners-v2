@@ -118,6 +118,7 @@ export default function Home() {
             </span>
           </a>
           <nav className="nav">
+            <a href="/hoteles">Hoteles</a>
             <a href="#resultados">Proveedores</a>
             <a href="#recomendaciones">Recomendaciones</a>
             <a href="#experiencias">Experiencias</a>
@@ -277,6 +278,7 @@ function Tarjeta({p}: {p: Proveedor}) {
           {cap !== null && <span>Escuela: <strong>{cap} personas</strong></span>}
         </div>
         <div className="card-acciones">
+          {p.categoria === 'Hoteles' && <a href={`/hoteles/${p.nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`}>Ver ficha →</a>}
           {p.correo && <a href={`mailto:${p.correo}`}>✉ {p.correo}</a>}
           {p.telefono && <a href={`tel:${p.telefono.replace(/\s/g, '')}`}>☎ {p.telefono}</a>}
           {p.sitioWeb && <a href={p.sitioWeb} target="_blank" rel="noreferrer">Sitio web →</a>}
