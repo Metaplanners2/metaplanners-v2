@@ -1,0 +1,28 @@
+import {defineType, defineField} from 'sanity'
+export default defineType({
+  name: 'proveedor',
+  title: 'Proveedor',
+  type: 'document',
+  fields: [
+    defineField({name: 'nombre', title: 'Nombre', type: 'string'}),
+    defineField({name: 'categoria', title: 'Categoría', type: 'string', options: {list: ['Hoteles','Meeting Planners','DMC','Experiencias para eventos','Florerías','Decoración','Foto y video','Mobiliario','Audiovisual','Catering','Terrazas','Centros de convenciones']}}),
+    defineField({name: 'destino', title: 'Destino', type: 'string'}),
+    defineField({name: 'zona', title: 'Zona', type: 'string'}),
+    defineField({name: 'cadena', title: 'Cadena', type: 'string'}),
+    defineField({name: 'descripcion', title: 'Descripción', type: 'text'}),
+    defineField({name: 'habitaciones', title: 'Habitaciones totales', type: 'number'}),
+    defineField({name: 'sencillas', title: 'Sencillas', type: 'number'}),
+    defineField({name: 'dobles', title: 'Dobles', type: 'number'}),
+    defineField({name: 'suites', title: 'Suites', type: 'number'}),
+    defineField({name: 'salones', title: 'Salones', type: 'number'}),
+    defineField({name: 'm2', title: 'm² totales', type: 'number'}),
+    defineField({name: 'altura', title: 'Altura (m)', type: 'number'}),
+    defineField({name: 'montajeEscuela', title: 'Montaje escuela (personas)', type: 'number'}),
+    defineField({name: 'servicios', title: 'Servicios', type: 'array', of: [{type: 'string'}]}),
+    defineField({name: 'correo', title: 'Correo', type: 'string'}),
+    defineField({name: 'telefono', title: 'Teléfono', type: 'string'}),
+    defineField({name: 'sitioWeb', title: 'Sitio web', type: 'url'}),
+    defineField({name: 'esParaGrupos', title: 'Es para grupos (se filtra por capacidad)', type: 'boolean', initialValue: true}),
+    defineField({name: 'imagen', title: 'Imagen', type: 'image'}),
+  ],
+})
