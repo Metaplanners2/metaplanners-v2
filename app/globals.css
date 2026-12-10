@@ -167,3 +167,55 @@ footer p { margin: 4px 0; font-size: 14px; opacity: .9; }
 .visor-zoom button { background: #fff; border: 1px solid var(--borde); border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--texto); }
 .visor-zoom button:hover { border-color: var(--naranja); color: var(--naranja-oscuro); }
 .visor-desc { padding: 0 16px 16px; margin: 0; }
+
+/* Visor de stand — Vista frontal / Galerías / Información */
+.visor-tabs { display: flex; gap: 8px; flex-wrap: wrap; padding: 14px 16px 0; }
+.visor-tab {
+  background: var(--fondo); border: 1px solid var(--borde); color: var(--texto);
+  border-radius: 999px; padding: 9px 16px; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.visor-tab.activo { background: var(--morado); border-color: var(--morado); color: #fff; }
+.visor-frontal {
+  margin: 14px 16px 0; border-radius: 14px; overflow: hidden; position: relative;
+  background: var(--morado-oscuro); touch-action: none; cursor: grab; min-height: 260px;
+  display: flex; align-items: center; justify-content: center;
+}
+.visor-frontal:active { cursor: grabbing; }
+.visor-frontal img { display: block; width: 100%; height: auto; max-height: 480px; object-fit: cover; transition: transform .12s ease-out; will-change: transform; }
+.visor-frontal-etiqueta {
+  position: absolute; left: 12px; bottom: 12px; background: rgba(30,10,61,.85); color: #fff;
+  border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700;
+}
+.visor-galerias, .visor-info { padding: 16px; }
+.visor-galerias h3, .visor-info h3 { margin: 18px 0 4px; color: var(--azul); font-size: 19px; }
+.visor-galerias h3:first-child, .visor-info h3:first-child { margin-top: 0; }
+.visor-galerias .visor-controles, .visor-info .visor-controles { padding: 0 0 12px; }
+.chip-link { text-decoration: none; display: inline-flex; align-items: center; }
+.galeria-principal { position: relative; border-radius: 14px; overflow: hidden; background: var(--morado-oscuro); }
+.galeria-principal img { display: block; width: 100%; height: 380px; object-fit: cover; }
+@media (max-width: 700px) { .galeria-principal img { height: 240px; } }
+.galeria-flecha {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%;
+  border: none; background: rgba(255,255,255,.92); color: var(--morado-oscuro); font-size: 24px; font-weight: 900;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.galeria-flecha.izq { left: 12px; }
+.galeria-flecha.der { right: 12px; }
+.galeria-pie { font-size: 14px; color: var(--muted); margin: 8px 0 12px; }
+.miniaturas { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.miniatura { border: 2px solid transparent; border-radius: 10px; overflow: hidden; padding: 0; cursor: pointer; background: none; width: 72px; height: 52px; }
+.miniatura img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.miniatura.activa { border-color: var(--naranja); }
+.video-embed { position: relative; padding-bottom: 56.25%; height: 0; border-radius: 14px; overflow: hidden; background: #000; }
+.video-embed iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+.folletos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.folleto { background: var(--fondo); border: 1px solid var(--borde); border-radius: 16px; padding: 18px; }
+.folleto-icono { font-size: 28px; }
+.folleto h4 { margin: 6px 0; color: var(--azul); font-size: 17px; }
+.folleto p { margin: 6px 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.folleto p strong { color: var(--texto); }
+.folleto a { word-break: break-word; }
+.folleto-boton { display: block; text-align: center; margin: 8px 0; }
+.hotel-descripcion { background: #fff; border: 1px solid var(--borde); border-radius: 16px; padding: 20px; margin-top: 18px; }
+.hotel-descripcion h4 { margin: 0 0 8px; color: var(--azul); font-size: 18px; }
+.hotel-descripcion p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--texto); }

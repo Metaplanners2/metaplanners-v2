@@ -1,41 +1,41 @@
-# Metaplanners versión 2 — código inicial
+# Metaplanners v2 — Stand: Vista frontal / Galerías / Información
 
-Hecho a medida, desde cero, con la misma información y estructura de Metaplanners.
-Metaplanners Pocket se queda tal cual y después se alimentará de esta plataforma.
+## Qué cambió (solo el visor del stand, no toda la página)
+Se eliminaron los presets **Lobby / Suite / Penthouse** del visor de stand de Hoteles. Cada hotel tiene ahora **un solo diseño** de stand, con 3 pestañas:
+1. **Vista frontal (inicial):** el render del stand de muestra (`public/stands/stand-muestra.jpg`, el render naranja/morado que envió Crisis). Se gira arrastrando con el mouse o el dedo, zoom con la rueda o los botones +/-, botón "Vista inicial" y "Girar solo".
+2. **Galerías:** las **2 pantallas del stand** (Pantalla central / Pantalla lateral) con botones **Fotos** y **Videos**. Fotos: close-ups del stand con anterior/siguiente y miniaturas. Videos: enlaces de YouTube embebidos (iframe) + "Ver en YouTube". Debajo, la **galería del hotel con 10 fotos** (Unsplash, de ejemplo), también con anterior/siguiente, miniaturas y contador 1/10.
+3. **Información (mesa principal):** **3 folletos**: 1) **PDFs** (botones para ver/descargar los PDFs de ejemplo), 2) **Datos de contacto** (correo, teléfono y sitio web del hotel), 3) **Redes sociales** (Facebook, Instagram y sitio web). Debajo de los 3 folletos, una **breve descripción del hotel**.
 
-## Qué es cada cosa
-- **Next.js** — el código de la página. Gratis, código abierto.
-- **Sanity** — el panel donde el equipo edita sin programar: cambiar un teléfono, una foto, un salón, un stand. Guardar y se publica al instante.
-- **Vercel** — donde vive publicada la página.
-- **GitHub** — donde se guarda el código. Usuario: **Metaplanners2**, repositorio sugerido: **metaplanners-v2**.
+Hotel de ejemplo: **Hotel Real de Minas San Miguel de Allende** (214 hab., 7 salones, 500 m², salón grande 594 m², escuela 400, info@realdeminas.com, 415 152 2626, https://www.realdeminas.com).
 
-## Cuentas ya creadas (10 dic 2026)
-Correo para las 3: **aperez@metaplanners.com.mx**
-- GitHub: usuario Metaplanners2 (falta crear el repositorio metaplanners-v2, público)
-- Vercel: proyecto "Metaplanners 2" (falta importar el repositorio)
-- Sanity: usuario andres perez, en el paso 1 de 8 (falta terminar y guardar el Project ID)
+## Archivos en este ZIP (subir y reemplazar con las mismas rutas)
+- `public/stands/stand-muestra.jpg` (nuevo: el render de muestra)
+- `components/VisorStand3D.tsx` (reescrito: 3 pestañas, sin presets)
+- `lib/datos-ejemplo.ts` (añade: galería de 10 fotos, fotos de las 2 pantallas, videos de YouTube, PDFs, redes y descripción larga)
+- `lib/hoteles.ts` (añade `obtenerStandHotel()`: junta los datos del hotel con los ejemplos)
+- `lib/sanity.ts` (añade campos opcionales al tipo Proveedor: descripcionLarga, galeria, videosYoutube, pdfs, facebook, instagram, standImagen)
+- `app/hoteles/[slug]/page.tsx` (texto del stand actualizado, visor sin preset)
+- `app/page.tsx` (la caja "Stands virtuales" ya no menciona los 3 presets)
+- `app/globals.css` (estilos de pestañas, vista frontal, galerías, videos y folletos)
+- `sanity/schemas/proveedor.ts` (añade los campos del stand en Sanity: descripcionLarga, standImagen, galeria, videosYoutube, pdfs, facebook, instagram)
 
-## Pasos para subirlo (sin contraseñas, no compartirlas)
-1. En GitHub: + > New repository > nombre `metaplanners-v2` > Public > Create repository. No subir nada todavía.
-2. Subir esta carpeta completa al repositorio (drag & drop en la web de GitHub, o con git).
-3. En Vercel: "Empezar a construir" > Import Git Repository > conectar GitHub Metaplanners2 > elegir `metaplanners-v2` > Deploy.
-4. En Sanity: terminar los 8 pasos, proyecto "Metaplanners 2". Copiar el **Project ID** que te da al final.
-5. En Vercel, en el proyecto: Settings > Environment Variables, agregar:
-   - `NEXT_PUBLIC_SANITY_PROJECT_ID` = tu Project ID
-   - `NEXT_PUBLIC_SANITY_DATASET` = `production`
-6. Redeploy en Vercel. Listo.
+No se tocó Metaplanners Pocket. No borres `sanity/`, `sanity.config.ts` ni los demás archivos.
 
-## Qué trae ya
-- Buscador y filtros por categoría, destino y capacidad (incluye "Menos de 100 personas"; las categorías que no son para grupos, como florerías, no se filtran por capacidad).
-- Esquemas de Sanity para: proveedor, hotel, experiencia, meeting planner, DMC, stand y anuncio.
-- Campos de ficha completa de hotel, como en Pocket: destino, zona, cadena, categoría, habitaciones totales/sencillas/dobles, suites, salones, m², altura, montaje escuela, servicios, correo, teléfono y sitio web.
-- Formularios: contacto y "Quiero aparecer en el buscador" (registro de proveedor).
-- Espacio lateral para anuncios premium, con rotación.
-- Configurador de stands y modelo 3D: se integra como módulo aparte (el que ya existe en el configurador), no se rehace desde cero.
+## Cómo reemplazar los ejemplos por los datos reales de cada hotel
+- En Sanity, en la ficha del hotel: sube su render en **Stand — imagen frontal**, sus **10 fotos** en **Galería del hotel**, los **enlaces de YouTube** en **Videos del stand** (poniendo en qué pantalla va cada uno: Pantalla central o Pantalla lateral), los **PDFs** en **Folletos en PDF**, las cuentas en **Facebook / Instagram** y la **Descripción larga**. Al publicar, el visor usa esos datos y los ejemplos desaparecen solos.
+- Mientras tanto, los ejemplos se editan en `lib/datos-ejemplo.ts` (galería, videos, PDFs, redes).
 
-## Presupuesto (para colaboradores)
-- Hacerla y presentarla: **$0**
-- Página oficial el siguiente año: **Vercel Pro $20 USD/mes (~$240 USD/año)**, Sanity Free $0, Next.js $0, GitHub Free $0. Dominio que ya tienen.
+## Cómo subirlo
+1. Descomprime este ZIP.
+2. En GitHub (Metaplanners2/metaplanners-v2), sube y reemplaza los archivos de arriba con las mismas rutas.
+3. Vercel hace el Deploy solo al detectar el cambio; si no, Deployments → Redeploy. Las variables ya están (`NEXT_PUBLIC_SANITY_PROJECT_ID=72mfakax`, `NEXT_PUBLIC_SANITY_DATASET=production`).
 
-## Capacitación básica
-Ver `CAPACITACION-BASICA.md`. Nadie del equipo necesita aprender a programar: solo usar el panel de Sanity como un formulario.
+## Cómo probar
+1. Abre https://metaplanners-v2-web.vercel.app/hoteles y entra a **Hotel Real de Minas**.
+2. Dale a **"Ver stand en 3D"** — debe abrir en **Vista frontal** con el render naranja/morado; arrastra para girarlo y prueba + / - y "Vista inicial".
+3. Cambia a **Galerías**: elige **Pantalla central** y **Pantalla lateral**, cambia entre **Fotos** y **Videos** (el video se ve embebido y tiene "Ver en YouTube"), y baja a la **galería del hotel: 10 fotos**, con flechas y miniaturas.
+4. Cambia a **Información**: deben verse los **3 folletos** (PDFs, Datos de contacto y Redes sociales) y debajo la **breve descripción del hotel**.
+
+## Verificación hecha
+- `npm run build` local con Project ID 72mfakax: **éxito** (6 páginas: `/`, `/hoteles`, `/hoteles/[slug]`, `/proveedores`, `/_not-found`).
+- Smoke test en servidor local: `/hoteles` 200, ficha de Real de Minas 200, `/stands/stand-muestra.jpg` 200, y en el HTML de la ficha aparecen "Vista frontal", "Galerías" e "Información" y **0** menciones de "Lobby". Caveat: las pestañas Galerías e Información se cargan al abrir el visor (tras "Ver stand en 3D"), por eso sus textos no están en el HTML inicial; se verificaron en el código y en el build, no visualmente en un navegador real.

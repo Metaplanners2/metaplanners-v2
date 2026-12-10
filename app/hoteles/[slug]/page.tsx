@@ -108,16 +108,16 @@ export default function FichaHotel({params}: {params: {slug: string}}) {
 
         <section id="stand-3d" className="stand-3d">
           <h2>Su stand en 3D</h2>
-          <p className="sub">Mira cómo quedaría el stand de este hotel en tu evento. Elige entre los 3 presets del configurador: Lobby, Suite o Penthouse.</p>
+          <p className="sub">El stand de este hotel: vista frontal, galerías con las 2 pantallas del stand y la información de la mesa principal.</p>
           {!ver3D ? (
             <div className="stand-cta">
-              <p>El stand se abre en un visor que puedes girar con el mouse o con el dedo, y acercar o alejar.</p>
+              <p>El stand se abre en un visor con 3 pestañas: Vista frontal, Galerías e Información. La vista frontal se gira con el mouse o con el dedo, y se acerca o aleja.</p>
               <button className="btn" type="button" onClick={() => setVer3D(true)}>Ver stand en 3D</button>
             </div>
           ) : (
-            <VisorStand3D hotel={hotel.nombre} presetInicial="Lobby" />
+            <VisorStand3D hotel={hotel} />
           )}
-          <p className="sub">¿Quieres este stand con tus colores institucionales? En el configurador eliges el preset, los colores y las texturas, y recibes el boceto para tu render 3D.</p>
+          <p className="sub">¿Quieres este stand con tus colores institucionales? En el configurador eliges los colores y las texturas, y recibes el boceto para tu render 3D.</p>
         </section>
 
         <p><Link href="/hoteles">← Ver todos los hoteles</Link></p>

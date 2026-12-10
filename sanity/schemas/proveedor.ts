@@ -24,5 +24,13 @@ export default defineType({
     defineField({name: 'sitioWeb', title: 'Sitio web', type: 'url'}),
     defineField({name: 'esParaGrupos', title: 'Es para grupos (se filtra por capacidad)', type: 'boolean', initialValue: true}),
     defineField({name: 'imagen', title: 'Imagen', type: 'image'}),
+    // --- Stand del hotel (reemplaza los datos de ejemplo del visor) ---
+    defineField({name: 'descripcionLarga', title: 'Descripción larga del hotel', type: 'text'}),
+    defineField({name: 'standImagen', title: 'Stand — imagen frontal (render)', type: 'image'}),
+    defineField({name: 'galeria', title: 'Galería del hotel (10 fotos)', type: 'array', of: [{type: 'image', fields: [{name: 'titulo', title: 'Título', type: 'string'}]}]}),
+    defineField({name: 'videosYoutube', title: 'Videos del stand (enlaces de YouTube)', type: 'array', of: [{type: 'object', fields: [{name: 'titulo', title: 'Título', type: 'string'}, {name: 'pantalla', title: 'Pantalla', type: 'string', options: {list: ['Pantalla central', 'Pantalla lateral']}}, {name: 'url', title: 'Enlace de YouTube', type: 'url'}]}]}),
+    defineField({name: 'pdfs', title: 'Folletos en PDF', type: 'array', of: [{type: 'file', fields: [{name: 'titulo', title: 'Título', type: 'string'}]}]}),
+    defineField({name: 'facebook', title: 'Facebook (enlace)', type: 'url'}),
+    defineField({name: 'instagram', title: 'Instagram (enlace)', type: 'url'}),
   ],
 })

@@ -223,7 +223,7 @@ export default function Home() {
           </div>
           <div className="caja">
             <h3>Stands virtuales</h3>
-            <p>Presets Lobby, Suite y Penthouse. El cliente elige colores institucionales y texturas, y tú recibes el boceto para tu render 3D.</p>
+            <p>Un solo diseño por hotel. El cliente elige colores institucionales y texturas, y tú recibes el boceto para tu render 3D.</p>
             <a href="https://metaplanners.com.mx">Ver la plataforma actual →</a>
           </div>
         </aside>

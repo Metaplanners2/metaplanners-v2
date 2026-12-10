@@ -15,6 +15,13 @@ export type Proveedor = {
   zona?: string
   cadena?: string
   descripcion?: string
+  descripcionLarga?: string
+  galeria?: {src: string; titulo: string}[]
+  videosYoutube?: {titulo: string; pantalla: string; youtubeId: string; url: string}[]
+  pdfs?: {titulo: string; url: string}[]
+  facebook?: string
+  instagram?: string
+  standImagen?: string
   habitaciones?: number
   sencillas?: number
   dobles?: number
@@ -38,7 +45,8 @@ export type Proveedor = {
 const QUERY = `*[_type == "proveedor"] | order(nombre asc){
   _id, nombre, categoria, destino, zona, cadena, descripcion,
   habitaciones, sencillas, dobles, suites, salones, m2, altura,
-  montajeEscuela, servicios, correo, telefono, sitioWeb, esParaGrupos
+  montajeEscuela, servicios, correo, telefono, sitioWeb, esParaGrupos,
+  descripcionLarga, galeria, videosYoutube, pdfs, facebook, instagram, standImagen
 }`
 
 /** Trae todos los proveedores de Sanity. Devuelve [] si Sanity está vacío o falla. */
